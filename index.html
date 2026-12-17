@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بنك الخبيرات والبحوث</title>
+<meta name="claude:search" content="دليل عربي لخبيرات وباحثات وممارسات من اليمن والأردن في الذكاء الاصطناعي والحقوق والنوع الاجتماعي. تبحث المنظمات بالكلمات وتسأل البحث الذكي فيجمع خلاصة البحوث مع مصادرها ويقترح خبيرات، أو تتصفح البحوث والأعمال، أو أو تصفّي حسب المجال والدولة واللغة ونوع الأعمال، وتفتح ملف كل خبيرة وأعمالها وتطلب التواصل عبر الفريق. تصميم هادئ من اليمين إلى اليسار بشريط أزرق داكن وبطاقات بيضاء.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <nav class="nav">
+      <a href="#" class="brand" id="brand">بنك الخبيرات والبحوث</a>
+      <span class="links"><a href="#" id="nav-list">الخبيرات</a><a href="#research" id="nav-research">البحوث والأعمال</a><a href="#governance" id="nav-gov">الحوكمة وتقييم الأثر</a><a href="#about" id="nav-about">عن المنصة</a></span>
+    </nav>
+    <div id="hero">
+      <h1 id="hero-title">خبيرات وبحوث لمشروعك أو لجنتك أو استشارتك</h1>
+      <p id="tagline"></p>
+      <div class="searchrow">
+        <label for="q" class="sr">بحث بالكلمات</label>
+        <input id="q" type="search" placeholder="ابحثي بكلمة: حماية البيانات، الوساطة، الصحة الإنجابية…" autocomplete="off">
+      </div>
+    </div>
+  </div>
+</header>
+
+<p class="notice" id="notice" hidden>البيانات المعروضة حاليًا أمثلة تجريبية لأشخاص غير حقيقيين، للعرض فقط.</p>
+
+<main>
+  <section id="view-list" class="band">
+    <div class="wrap">
+      <div class="filters" id="filters">
+        <label>المجال<select id="f-field"></select></label>
+        <label>الدولة<select id="f-country"></select></label>
+        <label>اللغة<select id="f-lang"></select></label>
+        <label>نوع الأعمال<select id="f-work"></select></label>
+        <label>الاهتمام بالذكاء الاصطناعي<select id="f-ai"></select></label>
+        <label class="check"><input type="checkbox" id="f-ver"> موثّقة من الفريق فقط</label>
+        <button type="button" id="reset" class="ghost">مسح الفلاتر</button>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="cards"></div>
+    </div>
+  </section>
+
+  <section id="view-research" class="band" hidden>
+    <div class="wrap">
+      <h2 class="vt">البحوث والأعمال</h2>
+      <p class="small">أعمال خبيرات المنصة، ومكتبة من التقارير والدراسات العلنية للأمم المتحدة والمنظمات الكبرى، ولمنظمات ومراكز بحثية أردنية ويمنية وأخرى عملت على البلدين، مع ملخص لكل عمل ورابطه الأصلي.</p>
+      <div class="filters">
+        <label>بحث في الأعمال<input id="r-q" type="search" placeholder="كلمة من العنوان أو الملخص"></label>
+        <label>المصدر<select id="r-src"><option value="">الكل</option><option value="expert">أعمال خبيرات المنصة</option><option value="lib">مكتبة تقارير المنظمات</option></select></label>
+        <label>نوع العمل<select id="r-type"></select></label>
+        <label>المجال<select id="r-field"></select></label>
+        <label>اللغة المتاحة<select id="r-lang"></select></label>
+        <label>الطبقة المعرفية<select id="r-layer"></select></label>
+      </div>
+      <details class="layers-help"><summary>ما الطبقات المعرفية؟ ولماذا تقارير لا تتحدث عن الذكاء الاصطناعي؟</summary>
+        <ol>
+          <li><b>أدلة مباشرة على حوكمة الذكاء الاصطناعي:</b> استراتيجيات وسياسات ومعايير أخلاقية وأطر خصوصية.</li>
+          <li><b>الذكاء الاصطناعي والنوع الاجتماعي:</b> التحيز الخوارزمي، وتمثيل النساء في البيانات، وآثار الذكاء الاصطناعي على النساء.</li>
+          <li><b>الحقوق الرقمية والتكنولوجيا:</b> العنف الرقمي، والفجوة الرقمية، والخصوصية، والعمل عبر المنصات، وحرية التعبير.</li>
+          <li><b>أدلة سياقية وبنيوية:</b> الفقر، والعمل، والنزاع، والمناخ، والمشاركة السياسية، والوصول إلى الخدمات.</li>
+        </ol>
+        <p>تقارير الطبقة 4 لا تثبت أي أثر للذكاء الاصطناعي. قيمتها أنها تكشف الفجوات البنيوية التي قد تعمّقها أنظمة الذكاء الاصطناعي أو تقلّلها عند استخدامها في قطاع معين، مثل تحديد المستفيدين من المساعدات أو التوظيف. لذلك يحتاج تقييم أي نظام إليها. هذا تصنيف أولي أعدّته المساعدة الآلية، وينتظر مراجعة الفريق.</p>
+      </details>
+      <p class="count" id="r-count" aria-live="polite"></p>
+      <div class="grid" id="r-list"></div>
+    </div>
+  </section>
+
+  <section id="view-gov" class="band" hidden>
+    <div class="wrap">
+      <h2 class="vt">الحوكمة وتقييم الأثر</h2>
+      <div class="gintro">
+        <p class="lead">أدوات لتقييم الآثار المحتملة لأنظمة الذكاء الاصطناعي على النساء <b>قبل</b> اعتمادها، استنادًا إلى معلومات موثقة من تقارير ودراسات عن اليمن والأردن في مكتبة المنصة. تحدد الأدوات فجوات البيانات، والأسئلة الواجب طرحها، والضمانات اللازمة.</p>
+        <div class="story">
+          <b>مثال:</b> تشير بيانات منظمة التعاون الاقتصادي والتنمية إلى أن 2% فقط من النساء في اليمن يملكن حسابًا مصرفيًا. لذلك فإن أي نظام يحدد المستفيدين من المساعدات اعتمادًا على السجلات المصرفية قد يستبعد معظم النساء المستحقات.
+        </div>
+        <details class="more"><summary>اقرئي المزيد: لمن هذه الأدوات وكيف تستعملينها؟</summary>
+        <p class="small"><b>ما المقصود بـ«معلومة موثقة»؟</b> نتيجة من تقرير حقيقي في مكتبة المنصة، مع اسم التقرير ورقم الصفحة، مثل الرقم في المثال أعلاه. المعلومة وحدها لا تتحدث عن الذكاء الاصطناعي، لكنها تكشف أين قد يظلم نظامٌ ذكي النساء.</p>
+        <h3>لمن هذه الأداة؟</h3>
+        <ul class="who">
+          <li><b>منظمات المجتمع المدني والناشطات</b>حين يُعلَن نظام حكومي أو خدمة جديدة: ما الأسئلة التي نطالب بإجابتها؟</li>
+          <li><b>الجهات المانحة</b>قبل تمويل مشروع فيه ذكاء اصطناعي: ما الشروط التي نضعها لحماية النساء؟</li>
+          <li><b>الخبيرات والباحثات</b>قبل استشارة أو ورشة: خلاصة جاهزة من المعلومات الموثقة والأسئلة.</li>
+          <li><b>المنظمات ولجان السياسات</b>قبل اعتماد نظام أو مناقشة استراتيجية وطنية: أين قد يقع الضرر؟</li>
+        </ul>
+        <h3>كيف تستعملينها؟</h3>
+        <ol class="steps">
+          <li><b>اقرئي المعلومات الموثقة.</b> في خيار <button type="button" class="linkbtn" data-goto="g-anchor">مصفوفة المعلومات الموثقة</button>، اختاري بلدك والقطاع الذي يهمك (المساعدات، التوظيف، العمل عبر المنصات…). كل بطاقة تبدأ بنتيجة من تقرير حقيقي وتنتهي بالأسئلة والضمانات.</li>
+          <li><b>أعدّي ملف قطاع.</b> اختاري بلدًا وقطاعًا، فتحصلين على صفحة فيها المعلومات الموثقة والمخاطر والأسئلة والضمانات والخبيرات. وإن أردتِ تفاصيل أكثر، اسألي دليلة من الملف نفسه.</li>
+          <li><b>نزّلي الملف واستعمليه.</b> في رسالة إلى الجهة المسؤولة، أو في اجتماع، أو في مقترح تمويل. وإن احتجتِ خبيرة، اطلبي التواصل عبر فريق المنصة.</li>
+        </ol>
+        <p class="small"><b>تنبيه منهجي:</b> فجوة اجتماعية أو اقتصادية في تقرير لا تثبت أن نظامًا ما يميّز ضد النساء، لكنها تحدد أين يجب أن نسأل. نوع كل معلومة مكتوب بجانبها (نتيجة من المصدر، خطر محتمل…). هذه نسخة أولى أعدّتها المساعدة الآلية وتنتظر مراجعة الفريق، وهي مدخل للنقاش وليست حكمًا على أي نظام.</p>
+        </details>
+      </div>
+      <h3 class="gtabs-t">اختاري الأداة:</h3>
+      <div class="gtabs" role="tablist" aria-label="أدوات الحوكمة وتقييم الأثر">
+        <button type="button" role="tab" id="gt-sf" aria-controls="gp-sf" aria-selected="true">ملف مخاطر قطاع<small>صفحة جاهزة عن بلد وقطاع</small></button>
+        <button type="button" role="tab" id="gt-mx" aria-controls="gp-mx" aria-selected="false">مصفوفة المعلومات الموثقة<small>المعلومات من التقارير، خطوة بخطوة</small></button>
+        <button type="button" role="tab" id="gt-gap" aria-controls="gp-gap" aria-selected="false">خريطة الفجوات<small>أين عندنا معلومات وأين لا</small></button>
+      </div>
+      <div class="lab gpanel" id="gp-sf" role="tabpanel" aria-labelledby="gt-sf">
+        <h3>ملف مخاطر قطاع</h3>
+        <p class="small">اختاري بلدًا وقطاعًا. تجمع لك الأداة في صفحة واحدة ما تقوله تقارير المنصة عن النساء في هذا القطاع، وكيف قد يُستعمل الذكاء الاصطناعي فيه، وأين قد يقع الضرر، والأسئلة التي يجب طرحها، والضمانات، والخبيرات المناسبات. يمكنك تنزيل الملف، أو سؤال دليلة عن القطاع.</p>
+        <div class="filters">
+          <label>البلد<select id="sf-country"><option>اليمن</option><option>الأردن</option></select></label>
+          <label>القطاع<select id="sf-sector"></select></label>
+        </div>
+        <button type="button" class="primary" id="sf-run">أعدّي ملف القطاع</button>
+        <div id="sf-report" class="report" hidden></div>
+        <details class="later"><summary>متقدم (للمرحلة القادمة): وصف نظام محدد وتقييمه</summary>
+        <p class="small">صفي نظام ذكاء اصطناعي حقيقيًا أو افتراضيًا، وأجيبي عن 13 سؤالًا. تحت كل سؤال شرح قصير لسبب طرحه. في النهاية تحصلين على مسودة تقرير فيها المعلومات الموثقة والمخاطر وما ينقص من معلومات والضمانات والخبيرات المناسبات، ويمكنك تنزيلها. تعمل في متصفحك فقط ولا ترسل أي بيانات، ولا تحسب درجات. لا تعرفين من أين تبدئين؟ اضغطي زر المثال.</p>
+        <button type="button" class="ghost" id="lab-example">جرّبي مثالًا: نظام افتراضي للمساعدات في اليمن</button>
+        <form id="lab-form">
+          <div class="filters">
+            <label>اسم النظام<input id="lab-name" type="text" placeholder="مثل: أداة فرز طلبات التوظيف"></label>
+            <label>البلد<select id="lab-country"><option>اليمن</option><option>الأردن</option></select></label>
+            <label>القطاع<select id="lab-sector"></select></label>
+            <label>دور النظام في القرار<select id="lab-decision"><option>يتخذ القرار آليًا</option><option>يدعم قرارًا بشريًا</option><option>يقدم معلومات فقط</option></select></label>
+          </div>
+          <label class="full">ماذا يفعل النظام؟ وعلى أي بيانات يعتمد؟<textarea id="lab-purpose" rows="3"></textarea></label>
+          <fieldset class="axis"><legend>الفئات المتأثرة</legend><div id="lab-groups" class="groups"></div></fieldset>
+          <div id="lab-qs"></div>
+          <button type="submit" class="primary" id="lab-run">أعدّي مسودة التقرير</button>
+        </form>
+        <div id="lab-report" class="report" hidden></div>
+        </details>
+      </div>
+      <div class="lab gpanel" id="gp-gap" role="tabpanel" aria-labelledby="gt-gap" hidden>
+        <h3>خريطة الفجوات: أين عندنا معلومات موثقة؟</h3>
+        <p class="small">عدد المعلومات الموثقة في المنصة لكل قطاع وبلد. اضغطي على خانة فيها معلومات موثقة لتفتحي ملف القطاع.</p>
+        <div id="gap-map" class="scroll"></div>
+        <p class="small" id="gap-sum"></p>
+      </div>
+      <div class="gpanel" id="gp-mx" role="tabpanel" aria-labelledby="gt-mx" hidden>
+      <h3 id="g-anchor">مصفوفة المعلومات الموثقة</h3>
+      <div class="mx-help">
+        <p><b>ما هذه المصفوفة؟</b> كل مربع أدناه يأخذ <b>معلومة واحدة من تقرير حقيقي</b> في مكتبتنا، ويجيب عنها بتسعة أسئلة بسيطة بالترتيب:</p>
+        <ol class="mx-steps">
+          <li>ماذا يقول التقرير؟</li><li>ما المشكلة التي يكشفها؟</li><li>كيف قد يُستعمل الذكاء الاصطناعي هنا؟</li>
+          <li>ما الضرر الذي قد يحدث؟</li><li>من يتضرر، وأي حقوق؟</li><li>ماذا نسأل؟</li>
+          <li>كيف نحمي النساء؟</li><li>من المسؤول؟</li><li>من يستطيع المساعدة؟</li>
+        </ol>
+        <p><b>مثال من أول مربع:</b> التقرير يقول إن 2% فقط من النساء في اليمن لديهن حساب مصرفي ← المشكلة: معظم النساء غائبات عن سجلات البنوك ← لو استعملت منظمة برنامجًا ذكيًا يختار المستفيدين من المساعدات حسب هذه السجلات ← فقد يستبعد نساء محتاجات ← لذلك نسأل: هل في بيانات البرنامج ما يمثل النساء؟ ونطالب بطريقة تسجيل بديلة.</p>
+        <p class="small"><b>كيف أستعملها؟</b> اختاري البلد أو القطاع، أو اكتبي كلمة مثل «توظيف». الوسم الصغير بجانب كل خطوة يقول هل هي <b>من التقرير نفسه</b>، أم <b>استنتاج أو مثال افتراضي</b> منّا.</p>
+      </div>
+      <div class="filters">
+        <label>بحث<input id="g-q" type="search" placeholder="كلمة: مساعدات، توظيف، تزييف…"></label>
+        <label>البلد<select id="g-country"></select></label>
+        <label>القطاع<select id="g-sector"></select></label>
+      </div>
+      <p class="count" id="g-count" aria-live="polite"></p>
+      <div id="g-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-profile" class="band" hidden>
+    <div class="wrap" id="profile"></div>
+  </section>
+
+  <section id="view-about" class="band" hidden>
+    <div class="wrap prose">
+      <h2>عن المنصة</h2>
+      <p>منصة رقمية تجمع الخبيرات والباحثات والممارِسات من مجالات متعددة، ليُستعان بهن في المشاريع والاستشارات وصنع القرار، ومنه سياسات الذكاء الاصطناعي والتكنولوجيا التي تمس اليوم مجالات كثيرة.</p>
+      <h3>لمن هذه المنصة؟</h3>
+      <p>للمنظمات والجهات المانحة ولجان السياسات وصنّاع القرار الذين يحتاجون خبرة نسائية في اجتماع أو استشارة أو لجنة أو مشروع، ويريدون الوصول إلى أعمالهن من أبحاث ومقالات ومشاريع تقنية ومجتمعية.</p>
+      <h3>مكتبة تقارير المنظمات</h3>
+      <p>إلى جانب أعمال الخبيرات، تضم المنصة مكتبة من التقارير والدراسات العلنية للأمم المتحدة والمنظمات الكبرى، ولمنظمات ومراكز بحثية أردنية ويمنية وأخرى عملت على البلدين، مع ملخص عربي ورابط المصدر الأصلي. تعتمد عليها المساعدة الذكية في خلاصاتها وتذكرها كمصادر. وتُحدَّث أسبوعيًا من قائمة محددة من الجهات الموثوقة فقط (وكالات الأمم المتحدة والبنك الدولي ومنظمات محلية وإقليمية معروفة)، ويراجعها الفريق.</p>
+      <h3>المجالات</h3>
+      <ul class="chips" id="about-fields"></ul>
+      <h3>كيف نحمي الخبيرات؟</h3>
+      <ul>
+        <li>تظهر كل خبيرة باسمها الحقيقي أو باسم مستعار، كما تختار.</li>
+        <li>لا تعرض المنصة الاسم الحقيقي لمن اختارت اسمًا مستعارًا، ولا أي بريد إلكتروني أو رقم هاتف.</li>
+        <li>طلبات التواصل تصل إلى الفريق أولًا، والفريق يتواصل مع الخبيرة ولا يشارك بياناتها مع أي جهة دون إذنها.</li>
+        <li>تحفظ المنصة حقوق الملكية الفكرية للأعمال وتنسبها إلى الاسم الذي اختارته الخبيرة.</li>
+        <li>يمكن لأي خبيرة الانسحاب وطلب حذف بياناتها في أي وقت.</li>
+      </ul>
+      <h3>من نحن</h3>
+      <p id="about-team"></p>
+      <p>نموذج أولي مفتوح المصدر يخدم حوكمة ذكاء اصطناعي حساسة للنوع الاجتماعي وقائمة على الحقوق، يبدأ باليمن والأردن.</p>
+    </div>
+  </section>
+
+  <section class="band impact" id="impact">
+    <div class="wrap">
+      <h2>المنصة بالأرقام</h2>
+      <div class="stats" id="stats"></div>
+      <p class="small" id="demo-note">تُحسب هذه الأرقام من البيانات الحالية. هذه أرقام نشاط، ولا تقيس أثر المنصة على الحوكمة.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap"><span id="foot-team"></span> · <span id="foot-updated"></span></div>
+</footer>
+
+<dialog id="contact">
+  <form id="contact-form" method="dialog">
+    <h2>طلب تواصل</h2>
+    <p class="small">يصل طلبكم إلى فريق المنصة، ونحن نتواصل مع الخبيرة ونعود إليكم بعد موافقتها.</p>
+    <p class="who" id="c-who"></p>
+    <label>اسم الجهة<input id="c-org" required></label>
+    <label>بريدكم للتواصل<input id="c-mail" type="email" required></label>
+    <label>نوع الطلب<select id="c-type"></select></label>
+    <label>تفاصيل مختصرة<textarea id="c-msg" rows="4" required placeholder="الموضوع، الموعد التقريبي، شكل المشاركة…"></textarea></label>
+    <div class="actions"><button type="submit" class="primary">تجهيز الطلب</button><button type="button" class="ghost" id="c-close">إلغاء</button></div>
+    <div id="c-done" hidden>
+      <p>طلبكم جاهز. أرسلوه إلى بريد الفريق: <b id="c-team"></b></p>
+      <textarea id="c-text" rows="7" readonly></textarea>
+      <div class="actions"><a class="primary btn" id="c-mailto" href="#">فتح البريد</a><button type="button" class="ghost" id="c-copy">نسخ النص</button></div>
+    </div>
+  </form>
+</dialog>
+
+<button type="button" class="launcher" id="launcher" data-open-chat aria-controls="chat"><span class="dot" aria-hidden="true"></span><span id="launcher-label">اسألي المساعدة</span></button>
+
+<section class="chat" id="chat" hidden aria-label="المساعدة الذكية">
+  <header class="chat-h">
+    <span class="av" aria-hidden="true" id="chat-av">د</span>
+    <div><b id="chat-name">المساعدة</b><div class="chat-sub"><span id="chat-sub"></span> · <span id="smart-mode"></span></div></div>
+    <button type="button" class="x" id="chat-close" aria-label="إغلاق">×</button>
+  </header>
+  <div class="chat-log" id="chat-log" aria-live="polite">
+    <div class="msg bot"><p id="chat-hello"></p>
+      <div class="exs">جرّبي: <button type="button" class="ex" data-ex>ماذا تقول البحوث عن العنف الرقمي ضد النساء؟</button><button type="button" class="ex" data-ex>كيف يؤثر شح المياه على النساء؟</button><button type="button" class="ex" data-ex>نحتاج متحدثة في مؤتمر عن تحيّز الذكاء الاصطناعي</button></div>
+      <details class="howto" id="howto"><summary id="howto-t">كيف تعمل المساعدة؟</summary><ul id="howto-list"></ul></details>
+    </div>
+  </div>
+  <form class="chat-in" id="smart-form">
+    <label for="smart-q" class="sr">رسالتك</label>
+    <textarea id="smart-q" rows="1" placeholder="اكتبي سؤالك…"></textarea>
+    <button type="submit" class="primary" id="smart-go">إرسال</button>
+  </form>
+</section>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="library.js"></script>
+<script src="app.js"></script>
+<script src="smart.js"></script>
+<script src="governance.js"></script>
+<script src="gov.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>
