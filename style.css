@@ -298,3 +298,7 @@ table.gap thead th{background:var(--accent);color:#fff}
 .lab{background:var(--panel);border-top:4px solid var(--accent)}
 .foot{background:var(--accent);color:#fff;border-top:4px solid var(--gold)}
 .foot a{color:#fff}
+
+/* تنبيه الخصوصية فوق خانة السؤال */
+.chat-warn{margin:0;padding:6px 12px;font-size:.8rem;color:var(--muted);background:var(--goldtint,#fbf3dc);border-top:1px solid var(--line,#ddd)}
+.gov .rv{background:var(--goldtint,#fbf3dc);padding:1px 6px;border-radius:4px;font-size:.8em}

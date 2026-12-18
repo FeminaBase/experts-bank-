@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تجهيز بيانات الخبيرات</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top band"><div class="wrap">
+  <h1>تجهيز بيانات الخبيرات للنشر</h1>
+  <p id="tagline" style="color:#cfd8f0">اختاري ملف CSV الذي صدّرتِه من Google Sheets. تعمل هذه الأداة على جهازك فقط ولا ترسل الملف إلى أي مكان. تحذف الاسم الحقيقي لمن اخترن اسمًا مستعارًا، وتحذف كل البريد الإلكتروني، ثم تعطيك ملف <b>data.js</b> الجديد.</p>
+</div></header>
+<main class="band"><div class="wrap prose">
+  <label class="panel" style="display:grid;gap:8px">١. اختاري ملف CSV<input type="file" id="file" accept=".csv,text/csv"></label>
+  <div id="out" hidden>
+    <h3>٢. النتيجة</h3>
+    <div id="report" class="panel"></div>
+    <h3>٣. احفظي الملف الجديد</h3>
+    <p>نزّلي <b>data.js</b> وضعيه مكان الملف القديم في مجلد الموقع (بجانب index.html)، ثم افتحي index.html.</p>
+    <div class="actions"><button class="primary" id="dl" type="button">تنزيل data.js</button><button class="ghost" id="cp" type="button">نسخ المحتوى</button></div>
+    <textarea id="txt" rows="8" readonly style="margin-top:12px"></textarea>
+  </div>
+  <h2 style="margin-top:40px">مكتبة المصادر العلنية</h2>
+  <p>لإضافة تقارير جديدة (مثل تقارير الأمم المتحدة): افتحي <b>library/library.csv</b> في Excel أو Google Sheets، وأضيفي صفًا لكل تقرير (العنوان، الجهة، السنة، النوع، النطاق الجغرافي، المجالات، الرابط، الملخص، أبرز النتائج: نتيجة في كل سطر وفي آخرها مرجعها بين قوسين مثل (ص. 7))، واحفظيه بصيغة CSV، ثم اختاريه هنا لتحصلي على <b>library.js</b> الجديد.</p>
+  <label class="panel" style="display:grid;gap:8px">اختاري ملف المكتبة CSV<input type="file" id="lfile" accept=".csv,text/csv"></label>
+  <div id="lout" hidden>
+    <p id="lreport" class="panel"></p>
+    <div class="actions"><button class="primary" id="ldl" type="button">تنزيل library.js</button></div>
+  </div>
+</div></main>
+<script src="../config.js"></script>
+<script src="prepare-core.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const labels = { timestamp: "الطابع الزمني", fullName: "الاسم الكامل", email: "البريد الإلكتروني", nameChoice: "اختيار الاسم", pseudonym: "الاسم المستعار", country: "الدولة", bio: "النبذة", photo: "الصورة", role: "الصفة المهنية", fields: "مجالات الخبرة", languages: "لغات العمل", aiInterest: "الاهتمام بالذكاء الاصطناعي", engagement: "أشكال المشاركة", verified: "تحقق الفريق", consentStore: "موافقة الحفظ", consentPublish: "موافقة النشر", consentAI: "موافقة دليلة", consentContact: "موافقة التواصل" };
+  let js = "";
+  $("file").addEventListener("change", async () => {
+    const f = $("file").files[0]; if (!f) return;
+    try {
+      const res = Prepare.build(await f.text(), window.SITE_CONFIG);
+      js = Prepare.toDataJs(res.records, false);
+      const r = $("report"); r.textContent = "";
+      const add = t => { const p = document.createElement("p"); p.textContent = t; r.appendChild(p); };
+      add("عدد الردود في الملف: " + res.total + " — جاهزة للنشر: " + res.records.length);
+      if (!res.consentCols) add("⚠ لم نجد عمودي موافقة الحفظ والنشر، فلم يُجهَّز أي ملف للنشر. صحّحي نص السؤالين في config.js (consentStore وconsentPublish).");
+      else if (res.noConsent) add("لم يُجهَّز " + res.noConsent + " ملف لأن صاحبته لم توافق على الحفظ أو النشر.");
+      if (res.noAI) add(res.noAI + " خبيرة لم توافق على دليلة: تظهر في الموقع، لكن لا تُرسل بياناتها إلى أي نموذج ذكاء اصطناعي.");
+      if (res.skipped) add("استُبعدت " + res.skipped + " خبيرة لأن دولتها ليست ضمن الدول المحددة في config.js.");
+      add(res.missing.length ? "أعمدة لم نجدها (عدّلي أسماءها في config.js): " + res.missing.map(k => labels[k] || k).join("، ") : "وجدنا كل الأعمدة المطلوبة ✓");
+      add("الاسم الحقيقي لمن اخترن اسمًا مستعارًا وكل عناوين البريد حُذفت من الملف الناتج ✓");
+      $("txt").value = js; $("out").hidden = false;
+    } catch (e) { alert("تعذّرت قراءة الملف: " + e.message); }
+  });
+  $("dl").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([js], { type: "text/javascript" }));
+    a.download = "data.js"; document.body.appendChild(a); a.click(); a.remove();
+  });
+  let ljs = "";
+  $("lfile").addEventListener("change", async () => {
+    const f = $("lfile").files[0]; if (!f) return;
+    const res = Prepare.buildLibrary(await f.text(), window.SITE_CONFIG);
+    ljs = Prepare.toLibraryJs(res.items);
+    $("lreport").textContent = "عدد التقارير: " + res.items.length + (res.missing.length ? " — أعمدة لم نجدها: " + res.missing.join("، ") : " — وجدنا كل الأعمدة ✓");
+    $("lout").hidden = false;
+  });
+  $("ldl").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ljs], { type: "text/javascript" }));
+    a.download = "library.js"; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $("cp").addEventListener("click", async () => { try { await navigator.clipboard.writeText(js); $("cp").textContent = "تم النسخ"; } catch (e) { $("txt").select(); } });
+}
+</script>
+</body>
+</html>

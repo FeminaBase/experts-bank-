@@ -174,7 +174,7 @@
     const li = a => a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "<p>لا شيء بعد.</p>";
     const el = $("sf-report"); el.hidden = false;
     el.innerHTML = `
-      <div class="rep-h"><h3>ملف مخاطر قطاع: ${esc(sector)} في ${esc(country)}</h3>
+      <div class="rep-h"><h3>ملف الفحص الأولي لمخاطر قطاع: ${esc(sector)} في ${esc(country)}</h3>
         <p class="warn">ملف للنقاش والمناصرة، مبني على تقارير مكتبة المنصة. لا يقيّم أي نظام محدد، ولا يثبت أن نظامًا ما يميّز ضد النساء. يحدد أين يجب أن نسأل.</p>
         <p class="note">التاريخ: ${new Date().toLocaleDateString("ar")} · منهجية المنصة 0.1 · بانتظار مراجعة الفريق.</p>
         <div class="rep-btns"><button type="button" id="sf-dl">تنزيل الملف</button> <button type="button" class="ghost" id="sf-ask">اسألي ${esc((window.SITE_CONFIG || {}).assistantName || "دليلة")} عن هذا القطاع</button></div>
@@ -186,14 +186,14 @@
       ${reading.length ? `<p class="note">تقارير أخرى عن ${esc(country)} في المكتبة قد تفيد:</p><ul class="note">${reading.map(w => `<li><bdi>${esc(w.title)}</bdi> — ${esc(w.org)}</li>`).join("")}</ul>` : ""}
       <h4>2. كيف قد يُستعمل الذكاء الاصطناعي في هذا القطاع</h4>${li(uniq(rows.map(r => r.ai)))}
       <h4>3. أين قد يقع الضرر</h4>
-      ${rows.length ? `<ul>${rows.map(r => `<li><span class="ctype">خطر محتمل</span> ${esc(r.risk)}<br><span class="note">الأكثر تأثرًا: ${esc(r.groups.join("، "))} · الحقوق: ${esc(r.rights.join("، "))}</span></li>`).join("")}</ul>` : "<p>لا شيء بعد.</p>"}
+      ${rows.length ? `<ul>${rows.map(r => `<li><span class="ctype">خطر محتمل</span> ${esc(r.risk)}${r.how ? `<br><span class="note">كيف ينشأ: ${esc(r.how)} · ما لا يمكن استنتاجه: ${esc(r.limits)}</span>` : ""}<br><span class="note">الأكثر تأثرًا: ${esc(r.groups.join("، "))} · الحقوق: ${esc(r.rights.join("، "))}</span></li>`).join("")}</ul>` : "<p>لا شيء بعد.</p>"}
       <h4>4. أسئلة يجب طرحها على أي جهة تستعمل الذكاء الاصطناعي في هذا القطاع</h4>${li(uniq(rows.flatMap(r => r.questions)))}
       <h4>5. ضمانات نطالب بها</h4>${li(uniq(rows.flatMap(r => r.safeguards)))}
       <h4>6. من المسؤول</h4>${li(uniq(rows.flatMap(r => r.who)))}
       <h4>7. الخبرات المطلوبة</h4>${li(uniq(rows.flatMap(r => r.expertise)))}
       ${ex.length ? `<p>خبيرات في المنصة قد يساعدن${META.sample ? " (أمثلة تجريبية حاليًا)" : ""}: ${ex.map(x => `<a href="#expert-${esc(x.e.id)}">${esc(x.e.name)}</a>`).join("، ")}. التواصل عبر فريق المنصة.</p>` : ""}
       <h4>8. حدود هذا الملف</h4>
-      <p class="note">النتائج مستخرجة آليًا من التقارير وتنتظر مراجعة بشرية. الربط بين فجوة اجتماعية وخطر في الذكاء الاصطناعي استنتاج تحليلي، لا نتيجة مثبتة. راجعي المصادر الأصلية قبل الاقتباس.</p>`;
+      <p class="note">هذا فحص أولي، وليس تقييم أثر شاملًا، لأنه لا يصف نظامًا محددًا. النتائج مستخرجة آليًا من التقارير وتنتظر مراجعة بشرية. الربط بين فجوة اجتماعية وخطر في الذكاء الاصطناعي استنتاج تحليلي، لا نتيجة مثبتة. راجعي المصادر الأصلية قبل الاقتباس.</p>`;
     $("sf-dl").onclick = () => saveReport(el, $("sf-msg"), "ملف مخاطر قطاع - " + sector + " - " + country, "malaf-qitaa");
     $("sf-ask").onclick = () => {
       const q = $("smart-q"); if (!q) return;
@@ -210,7 +210,7 @@
     const g = sec => M.filter(r => r.country === "عالمي" && r.sector === sec).length;
     $("gap-map").innerHTML = `<table class="gap"><thead><tr><th>القطاع</th>${COUNTRIES.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${all.map(sec => `<tr><th>${esc(sec)}${g(sec) ? ` <span class="note">(+ معلومات موثقة عالمية)</span>` : ""}</th>${COUNTRIES.map(c => { const k = n(c, sec); return k ? `<td class="has"><button type="button" data-sf="${esc(c)}|${esc(sec)}">${k} ${k === 1 ? "معلومة موثقة" : "معلومات موثقة"}</button></td>` : `<td class="none">لا معلومات موثقة بعد</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
     const total = all.length * COUNTRIES.length, empty = all.reduce((t, sec) => t + COUNTRIES.filter(c => !n(c, sec)).length, 0);
-    $("gap-sum").textContent = `${empty} خانة من ${total} بلا معلومات موثقة بعد. كل خانة فارغة فرصة لبحث جديد أو لعمل خبيرة تضيفه إلى المنصة.`;
+    $("gap-sum").textContent = `${empty} خانة من ${total} بلا معلومات موثقة بعد. الخانة الفارغة تعني غياب المصادر في مكتبتنا، لا غياب الأبحاث في البلد.`;
     $("gap-map").addEventListener("click", ev => {
       const b = ev.target.closest("[data-sf]"); if (!b) return;
       const [c, sec] = b.dataset.sf.split("|");

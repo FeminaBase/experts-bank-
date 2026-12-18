@@ -21,13 +21,13 @@
     $("g-list").innerHTML = rows.map(r => {
       const ex = expertsFor(r);
       return `<article class="gov" id="gov-${esc(r.id)}">
-        <div class="k">${esc(r.country)} · ${esc(r.sector)}</div>
+        <div class="k">${esc(r.country)} · ${esc(r.sector)}${r.review ? ` · <span class="rv">حالة المراجعة: ${esc(r.review)}</span>` : ""}</div>
         <ol class="chain">
           <li><b>1. ماذا يقول التقرير؟</b> ${tag("نتيجة من المصدر")}<p>${esc(r.finding.text)} <span class="ref">${esc(r.finding.ref)}</span></p>
             <p class="note">المصدر: <a href="${esc(r.w.link)}" target="_blank" rel="noopener"><bdi>${esc(r.w.title)}</bdi> ↗</a> — ${esc(r.w.org)}${r.w.year ? "، " + esc(r.w.year) : ""}. مستخرجة آليًا، بانتظار مراجعة بشرية.</p></li>
           <li><b>2. ما المشكلة التي يكشفها؟</b> ${tag("استنتاج تحليلي")}<p>${esc(r.gap)}</p></li>
           <li><b>3. كيف قد يُستعمل الذكاء الاصطناعي هنا؟</b> ${tag("مثال افتراضي")}<p>${esc(r.ai)}</p></li>
-          <li><b>4. ما الضرر الذي قد يحدث؟</b> ${tag("خطر محتمل")}<p>${esc(r.risk)}</p></li>
+          <li><b>4. ما الضرر الذي قد يحدث؟</b> ${tag("خطر محتمل")}<p>${esc(r.risk)}</p>${r.how ? `<p><b>كيف ينشأ الخطر:</b> ${esc(r.how)}</p><p class="note"><b>نفترض أن:</b> ${esc(r.assume)}<br><b>ما لا يمكن استنتاجه:</b> ${esc(r.limits)}</p>` : ""}</li>
           <li><b>5. من يتضرر، وأي حقوق؟</b><p>${esc(r.groups.join("، "))}<br>${esc(r.rights.join("، "))}</p></li>
           <li><b>6. ماذا نسأل؟</b>${list(r.questions)}</li>
           <li><b>7. كيف نحمي النساء؟</b> ${tag("توصية للنقاش")}${list(r.safeguards)}</li>
